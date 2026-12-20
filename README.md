@@ -1,0 +1,60 @@
+# apps.zinit.ch
+
+Website für die Apps von zinit: <https://apps.zinit.ch>
+
+Die Seite wird mit [Jekyll](https://jekyllrb.com) gebaut und über GitHub Pages veröffentlicht.
+Der Workflow [`deploy.yml`](.github/workflows/deploy.yml) läuft bei jedem Push auf `main`;
+Pull Requests werden nur gebaut, nicht veröffentlicht.
+
+| Adresse | Inhalt |
+|---|---|
+| `/` | Übersicht aller Apps |
+| `/spuric/` | SPURIC – Simple PURI Calculator |
+| `/spuric/datenschutz/` | Datenschutzerklärung SPURIC (URL für Google Play) |
+
+## Aufbau
+
+```
+_apps/<app>.md              Eine Datei pro App: Angaben im Kopf, freier Text darunter
+<app>/datenschutz.md        Datenschutzerklärung der App
+assets/apps/<app>/          Symbol, Favicon, Feature-Grafik
+_layouts/                   default (Rahmen), app (App-Seite), page (Textseite)
+_includes/                  Kopf, Fuss, Store-Button
+assets/css/site.css         Gestaltung (hell und dunkel)
+CNAME                       Domain apps.zinit.ch
+```
+
+## Neue App hinzufügen
+
+1. `_apps/spuric.md` nach `_apps/<app>.md` kopieren. Der Dateiname wird die Adresse
+   (`_apps/meineapp.md` → `apps.zinit.ch/meineapp/`), `slug` muss gleich lauten.
+2. Angaben im Kopf anpassen: `name`, `tagline`, `short_description`, `package`, `colors`,
+   `features`, `highlights`, Bildpfade. `order` bestimmt die Reihenfolge in der Übersicht.
+3. Bilder nach `assets/apps/<app>/` legen: `icon.png` (512 px), `icon-192.png`,
+   `favicon.png` (64 px), optional `feature-graphic.png` (1024 × 500).
+4. Datenschutzerklärung als `<app>/datenschutz.md` anlegen (Kopf wie bei SPURIC, mit
+   `app: <slug>` und `permalink: /<app>/datenschutz/`) und `privacy_url` in der App-Datei setzen.
+5. Sobald die App in Google Play öffentlich ist: `play_store_live: true`. Dann führt der Button
+   direkt zum Store-Eintrag.
+
+Übersicht, Kopf- und Fusszeile übernehmen neue Apps automatisch.
+
+## Datenschutzerklärung SPURIC
+
+Die Vorlage liegt im App-Repository unter `docs/privacy-policy.md`. Ändert sie sich dort,
+den Text in `spuric/datenschutz.md` ersetzen (Kopfzeilen behalten).
+
+## Lokal ansehen
+
+```bash
+bundle install
+bundle exec jekyll serve    # http://localhost:4000
+```
+
+## Einrichtung (einmalig)
+
+1. Repository öffentlich stellen (GitHub Pages braucht das im Gratis-Plan).
+2. *Settings → Pages → Build and deployment → Source:* **GitHub Actions**.
+3. Beim DNS von zinit.ch einen Eintrag anlegen: `apps  CNAME  zinit-ch.github.io.`
+4. *Settings → Pages → Custom domain:* `apps.zinit.ch`, nach der DNS-Prüfung
+   **Enforce HTTPS** aktivieren.

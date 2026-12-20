@@ -1,0 +1,31 @@
+# Website für die Apps von zinit – https://apps.zinit.ch
+title: zinit Apps
+description: Apps von zinit für den Arbeitsalltag.
+lang: de-CH
+url: https://apps.zinit.ch
+baseurl: ""
+contact_email: apps@zinit.ch
+
+# Jede App ist eine Datei in _apps/ und bekommt die Seite /<dateiname>/.
+collections:
+  apps:
+    output: true
+    permalink: /:name/
+
+defaults:
+  - scope: { path: "", type: apps }
+    values: { layout: app }
+  - scope: { path: "" }
+    values: { layout: default }
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+
+exclude:
+  - README.md
+  - CLAUDE.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

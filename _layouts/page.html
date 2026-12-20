@@ -1,0 +1,7 @@
+---
+layout: default
+---
+<article class="wrap prose">
+  <h1>{{ page.title }}{% if page.app %}{% assign a = site.apps | where_exp: "x", "x.slug == page.app" | first %} – {{ a.name }}{% endif %}</h1>
+  {{ content }}
+</article>

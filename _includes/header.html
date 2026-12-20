@@ -1,0 +1,11 @@
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}"><span class="brand-mark" aria-hidden="true">z</span>zinit <span class="brand-sub">Apps</span></a>
+    {%- if include.app %}
+    <nav aria-label="{{ include.app.name }}">
+      <a href="{{ include.app.url | relative_url }}">{{ include.app.name }}</a>
+      {%- if include.app.privacy_url %}<a href="{{ include.app.privacy_url | relative_url }}">Datenschutz</a>{% endif %}
+    </nav>
+    {%- endif %}
+  </div>
+</header>

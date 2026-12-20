@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+{% include head.html %}
+</head>
+<body>
+{%- assign header_app = nil -%}
+{%- if page.collection == "apps" -%}{%- assign header_app = page -%}
+{%- elsif page.app -%}{%- assign header_app = site.apps | where_exp: "a", "a.slug == page.app" | first -%}{%- endif -%}
+{% include header.html app=header_app %}
+<main id="inhalt">
+{{ content }}
+</main>
+{% include footer.html %}
+</body>
+</html>

@@ -1,0 +1,9 @@
+{%- assign a = include.app -%}
+{%- if a.play_store_live -%}
+<a class="btn btn-play" href="https://play.google.com/store/apps/details?id={{ a.package }}">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5v19c0 .4.4.7.8.5l16-9.5a.6.6 0 0 0 0-1L4.8 2c-.4-.2-.8.1-.8.5Z" fill="currentColor"/></svg>
+  Bei Google Play laden
+</a>
+{%- elsif a.package -%}
+<span class="btn btn-soon" aria-disabled="true">Bald bei Google Play</span>
+{%- endif -%}

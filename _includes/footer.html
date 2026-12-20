@@ -1,0 +1,12 @@
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© {{ site.time | date: "%Y" }} zinit</span>
+    <nav aria-label="Fusszeile">
+      <a href="{{ '/' | relative_url }}">Alle Apps</a>
+      {%- for a in site.apps %}
+      {%- if a.privacy_url %}<a href="{{ a.privacy_url | relative_url }}">Datenschutz {{ a.name }}</a>{% endif %}
+      {%- endfor %}
+      <a href="mailto:{{ site.contact_email }}">Kontakt</a>
+    </nav>
+  </div>
+</footer>

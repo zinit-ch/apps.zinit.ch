@@ -1,0 +1,23 @@
+---
+title: Apps
+description: Apps von zinit für den Arbeitsalltag.
+---
+<section class="intro wrap">
+  <h1>Apps von zinit</h1>
+  <p>Kleine, werbefreie Werkzeuge für den Arbeitsalltag. Sie laufen offline und sammeln keine Daten.</p>
+</section>
+
+<section class="wrap app-grid">
+  {%- assign apps = site.apps | sort: "order" %}
+  {%- for a in apps %}
+  <a class="app-card" href="{{ a.url | relative_url }}" style="--accent: {{ a.colors.accent | default: '#f2b705' }}">
+    <img src="{{ a.icon_small | default: a.icon | relative_url }}" width="72" height="72" alt="">
+    <div>
+      <h2>{{ a.name }}</h2>
+      <p class="card-tagline">{{ a.tagline }}</p>
+      <p>{{ a.short_description }}</p>
+      <span class="card-meta">{{ a.platform }}{% unless a.play_store_live %} · bald verfügbar{% endunless %}</span>
+    </div>
+  </a>
+  {%- endfor %}
+</section>

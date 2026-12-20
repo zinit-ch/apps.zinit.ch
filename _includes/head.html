@@ -1,0 +1,27 @@
+{%- assign app = nil -%}
+{%- if page.collection == "apps" -%}{%- assign app = page -%}
+{%- elsif page.app -%}{%- assign app = site.apps | where_exp: "a", "a.slug == page.app" | first -%}{%- endif -%}
+{%- capture page_title -%}{% if page.collection == "apps" %}{{ page.name }} – {{ page.tagline }}{% elsif app %}{{ page.title }} – {{ app.name }}{% elsif page.title %}{{ page.title }} – {{ site.title }}{% else %}{{ site.title }}{% endif %}{%- endcapture -%}
+{%- assign page_description = page.description | default: page.short_description | default: site.description -%}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page_title | strip }}</title>
+<meta name="description" content="{{ page_description | strip_html | strip }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:title" content="{{ page_title | strip }}">
+<meta property="og:description" content="{{ page_description | strip_html | strip }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_CH">
+{%- if app and app.feature_graphic %}
+<meta property="og:image" content="{{ app.feature_graphic | absolute_url }}">
+{%- endif %}
+{%- if app %}
+<link rel="icon" type="image/png" href="{{ app.favicon | default: app.icon | relative_url }}">
+{%- else %}
+<link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}">
+{%- endif %}
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+{%- if app %}
+<style>:root{--accent:{{ app.colors.accent | default: '#f2b705' }};--hero:{{ app.colors.hero | default: '#15233b' }};--on-hero:{{ app.colors.on_hero | default: '#ffffff' }}}</style>
+{%- endif %}

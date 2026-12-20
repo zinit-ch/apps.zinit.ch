@@ -1,0 +1,43 @@
+---
+layout: default
+---
+<section class="hero">
+  <div class="wrap hero-inner">
+    <img class="hero-icon" src="{{ page.icon | relative_url }}" width="160" height="160" alt="App-Symbol von {{ page.name }}">
+    <div>
+      <h1>{{ page.name }}</h1>
+      <p class="hero-tagline">{{ page.tagline }}</p>
+      <p class="hero-lead">{{ page.short_description }}</p>
+      <div class="hero-actions">
+        {% include store-button.html app=page %}
+        <span class="platform">{{ page.platform }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{%- if page.features %}
+<section class="wrap">
+  <h2 class="section-title">Funktionen</h2>
+  <div class="features">
+    {%- for f in page.features %}
+    <article class="feature" style="--dot: {{ f.color | default: 'var(--accent)' }}">
+      <h3>{{ f.title }}</h3>
+      <p>{{ f.text }}</p>
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+{%- endif %}
+
+{%- if page.highlights %}
+<section class="wrap">
+  <ul class="highlights">
+    {%- for h in page.highlights %}<li>{{ h }}</li>{% endfor %}
+  </ul>
+</section>
+{%- endif %}
+
+<section class="wrap prose app-body">
+{{ content }}
+</section>
