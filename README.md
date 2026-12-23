@@ -11,6 +11,9 @@ Pull Requests werden nur gebaut, nicht veröffentlicht.
 | `/` | Übersicht aller Apps |
 | `/spuric/` | SPURIC – Simple PURI Calculator |
 | `/spuric/datenschutz/` | Datenschutzerklärung SPURIC (URL für Google Play) |
+| `/merkpost/` | Merkpost – Teilen, mailen, später lesen |
+| `/merkpost/datenschutz/` | Datenschutzerklärung Merkpost (URL für Google Play) |
+| `/merkpost/privacy/` | Datenschutzerklärung Merkpost auf Englisch |
 
 ## Aufbau
 
@@ -43,6 +46,12 @@ CNAME                       Domain apps.zinit.ch
 
 Die Vorlage liegt im App-Repository unter `docs/privacy-policy.md`. Ändert sie sich dort,
 den Text in `spuric/datenschutz.md` ersetzen (Kopfzeilen behalten).
+
+## Datenschutzerklärung Merkpost
+
+Massgebend sind `merkpost/datenschutz.md` und die englische Fassung `merkpost/privacy.md`, das
+App-Repository verweist nur darauf. Die App verlinkt beide Adressen, sie dürfen sich also nicht
+ändern. Bei Änderungen beide Fassungen und das Datum anpassen.
 
 ## Lokal ansehen
 
