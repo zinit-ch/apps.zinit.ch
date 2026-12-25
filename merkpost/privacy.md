@@ -7,7 +7,7 @@ permalink: /merkpost/privacy/
 description: Privacy policy of the Android app Merkpost.
 ---
 
-Last updated: 23 December 2026 · [Deutsche Version](/merkpost/datenschutz/)
+Last updated: 25 December 2026 · [Deutsche Version](/merkpost/datenschutz/)
 
 ## Who is responsible?
 
@@ -42,9 +42,7 @@ and the recipient to your mail server and signs in there with your login details
 delivers the mail to the recipient. The same applies to the test mail. The terms of your mail
 provider and of the recipient's provider apply to the processing there.
 
-With SSL/TLS or STARTTLS, the connection to your mail server is encrypted. If you choose “None” as
-encryption in the settings, mail and password are transmitted unencrypted. The app warns you about
-this.
+The connection to your mail server is always encrypted (SSL/TLS or STARTTLS).
 
 ### When you export your settings
 

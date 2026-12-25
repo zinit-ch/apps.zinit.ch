@@ -6,7 +6,7 @@ permalink: /merkpost/datenschutz/
 description: Datenschutzerklärung der Android-App Merkpost.
 ---
 
-Stand: 23. Dezember 2026 · [English version](/merkpost/privacy/)
+Stand: 25. Dezember 2026 · [English version](/merkpost/privacy/)
 
 ## Wer ist verantwortlich?
 
@@ -43,9 +43,7 @@ Absender und Empfänger an deinen Mailserver und meldet sich dort mit deinen Zug
 Mailserver stellt die Mail dem Empfänger zu. Dasselbe gilt für die Test-Mail. Für die Bearbeitung
 dort gelten die Bestimmungen deines Mailanbieters und jene des Empfängers.
 
-Mit SSL/TLS oder STARTTLS ist die Verbindung zu deinem Mailserver verschlüsselt. Wählst du in den
-Einstellungen «Keine» Verschlüsselung, werden Mail und Passwort unverschlüsselt übertragen. Die App
-warnt dich davor.
+Die Verbindung zu deinem Mailserver ist immer verschlüsselt (SSL/TLS oder STARTTLS).
 
 ### Wenn du deine Einstellungen exportierst
 
