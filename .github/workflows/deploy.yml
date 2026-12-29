@@ -1,18 +1,18 @@
 name: Deploy
 
 # Baut die Website mit Jekyll und veröffentlicht sie über GitHub Pages
-# unter https://apps.zinit.ch (bei jedem Push auf main oder manuell).
+# unter https://apps.zinit.ch (nur bei einem Release).
+# Pull Requests werden nur gebaut.
 on:
-  push:
-    branches: [main]
+  release:
+    types: [released] # ohne Entwürfe und Vorabversionen
   pull_request:
-  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pages-${{ github.ref }}
+  group: ${{ github.event_name == 'release' && 'pages' || format('pr-{0}', github.ref) }}
   cancel-in-progress: false
 
 jobs:
@@ -24,18 +24,25 @@ jobs:
         with:
           ruby-version: "3.3"
           bundler-cache: true
+      - name: Versions-Tag für die Fusszeile
+        if: github.event_name == 'release'
+        run: |
+          mkdir -p _data
+          printf 'version: "%s"\n' "$VERSION" > _data/build.yml
+        env:
+          VERSION: ${{ github.event.release.tag_name }}
       - name: Website bauen
         run: bundle exec jekyll build
         env:
           JEKYLL_ENV: production
       - name: Pages-Artefakt hochladen
-        if: github.event_name != 'pull_request'
+        if: github.event_name == 'release'
         uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
   deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'release'
     needs: build
     runs-on: ubuntu-latest
     permissions:

@@ -3,13 +3,14 @@
 Website für die Apps von zinit: <https://apps.zinit.ch>
 
 Die Seite wird mit [Jekyll](https://jekyllrb.com) gebaut und über GitHub Pages veröffentlicht.
-Der Workflow [`deploy.yml`](.github/workflows/deploy.yml) läuft bei jedem Push auf `main`;
-Pull Requests werden nur gebaut, nicht veröffentlicht.
+Der Workflow [`deploy.yml`](.github/workflows/deploy.yml) veröffentlicht nur bei einem
+Release; Pull Requests werden nur gebaut. Ein Merge auf `main` ändert die Website noch nicht.
 
 | Adresse | Inhalt |
 |---|---|
 | `/` | Übersicht aller Apps |
-| `/webseiten/` | Übersicht der Webseiten (z. B. PrintLab) |
+| `/webseiten/` | Übersicht der Webseiten (z. B. PrintLab, QRCR) |
+| `/datenschutz/` | Datenschutz der Website, verlinkt die Erklärungen der Apps |
 | `/spuric/` | SPURIC – Simple PURI Calculator |
 | `/spuric/datenschutz/` | Datenschutzerklärung SPURIC (URL für Google Play) |
 | `/merkpost/` | Merkpost – Teilen, mailen, später lesen |
@@ -20,6 +21,7 @@ Pull Requests werden nur gebaut, nicht veröffentlicht.
 
 ```
 _apps/<app>.md              Eine Datei pro App: Angaben im Kopf, freier Text darunter
+datenschutz.md              Datenschutz der Website
 <app>/datenschutz.md        Datenschutzerklärung der App
 assets/apps/<app>/          Symbol, Favicon, Feature-Grafik
 _webseiten/<name>.md        Eine Datei pro Webseite (Karte unter /webseiten/)
@@ -29,6 +31,12 @@ _includes/                  Kopf, Fuss, Store-Button
 assets/css/site.css         Gestaltung (hell und dunkel)
 CNAME                       Domain apps.zinit.ch
 ```
+
+## Neue Version veröffentlichen
+
+Unter *Releases → Draft a new release* einen neuen Tag auf `main` anlegen (z. B. `v1.0.0`) und das
+Release veröffentlichen. Der Workflow baut diesen Stand, und der Tag steht als «Build: v1.0.0» in
+der Fusszeile. Entwürfe und Vorabversionen werden nicht veröffentlicht. Lokal steht dort «dev».
 
 ## Neue App hinzufügen
 
@@ -77,3 +85,5 @@ bundle exec jekyll serve    # http://localhost:4000
 3. Beim DNS von zinit.ch einen Eintrag anlegen: `apps  CNAME  zinit-ch.github.io.`
 4. *Settings → Pages → Custom domain:* `apps.zinit.ch`, nach der DNS-Prüfung
    **Enforce HTTPS** aktivieren.
+5. *Settings → Environments → github-pages → Deployment branches and tags:* eine Regel vom Typ
+   **Tag** mit `v*` hinzufügen, sonst lehnt GitHub das Veröffentlichen aus einem Release ab.
