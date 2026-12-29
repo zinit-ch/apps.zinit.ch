@@ -1,0 +1,24 @@
+---
+title: Webseiten
+description: Webseiten von zinit, die direkt im Browser laufen.
+permalink: /webseiten/
+---
+<section class="intro wrap">
+  <h1>Webseiten von zinit</h1>
+  <p>Werkzeuge, die direkt im Browser laufen, ohne Installation.</p>
+</section>
+
+<section class="wrap app-grid">
+  {%- assign sites = site.webseiten | sort: "order" %}
+  {%- for w in sites %}
+  <a class="app-card" href="{{ w.link }}" style="--accent: {{ w.accent | default: '#f2b705' }}">
+    <img src="{{ w.icon | relative_url }}" width="72" height="72" alt="">
+    <div>
+      <h2>{{ w.name }}</h2>
+      <p class="card-tagline">{{ w.tagline }}</p>
+      <p>{{ w.short_description }}</p>
+      <span class="card-meta">{{ w.link | remove: "https://" | remove: "/" }}</span>
+    </div>
+  </a>
+  {%- endfor %}
+</section>

@@ -11,6 +11,9 @@ collections:
   apps:
     output: true
     permalink: /:name/
+  # Jede Webseite ist eine Datei in _webseiten/ und erscheint als Karte unter /webseiten/.
+  webseiten:
+    output: false
 
 defaults:
   - scope: { path: "", type: apps }

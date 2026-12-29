@@ -9,6 +9,7 @@ Pull Requests werden nur gebaut, nicht veröffentlicht.
 | Adresse | Inhalt |
 |---|---|
 | `/` | Übersicht aller Apps |
+| `/webseiten/` | Übersicht der Webseiten (z. B. PrintLab) |
 | `/spuric/` | SPURIC – Simple PURI Calculator |
 | `/spuric/datenschutz/` | Datenschutzerklärung SPURIC (URL für Google Play) |
 | `/merkpost/` | Merkpost – Teilen, mailen, später lesen |
@@ -21,6 +22,8 @@ Pull Requests werden nur gebaut, nicht veröffentlicht.
 _apps/<app>.md              Eine Datei pro App: Angaben im Kopf, freier Text darunter
 <app>/datenschutz.md        Datenschutzerklärung der App
 assets/apps/<app>/          Symbol, Favicon, Feature-Grafik
+_webseiten/<name>.md        Eine Datei pro Webseite (Karte unter /webseiten/)
+assets/webseiten/<name>/    Symbol der Webseite
 _layouts/                   default (Rahmen), app (App-Seite), page (Textseite)
 _includes/                  Kopf, Fuss, Store-Button
 assets/css/site.css         Gestaltung (hell und dunkel)
@@ -41,6 +44,13 @@ CNAME                       Domain apps.zinit.ch
    direkt zum Store-Eintrag.
 
 Übersicht, Kopf- und Fusszeile übernehmen neue Apps automatisch.
+
+## Neue Webseite hinzufügen
+
+`_webseiten/printlab.md` nach `_webseiten/<name>.md` kopieren und die Angaben im Kopf anpassen:
+`name`, `tagline`, `short_description`, `link`, `accent`, `order`. Das Symbol kommt nach
+`assets/webseiten/<name>/`. Die Karte im Reiter «Webseiten» führt direkt zur Adresse in `link`,
+eine eigene Unterseite gibt es nicht.
 
 ## Datenschutzerklärung SPURIC
 
